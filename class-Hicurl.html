@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+
+	<title>Class Hicurl</title>
+
+	<link rel="stylesheet" href="resources/style.css?e99947befd7bf673c6b43ff75e9e0f170c88a60e">
+
+</head>
+
+<body>
+<div id="left">
+	<div id="menu">
+		<a href="index.html" title="Overview"><span>Overview</span></a>
+
+
+		<div id="groups">
+		</div>
+
+
+
+		<div id="elements">
+			<h3>Classes</h3>
+			<ul>
+				<li class="active"><a href="class-Hicurl.html">Hicurl</a></li>
+			</ul>
+
+			<h3>Interfaces</h3>
+			<ul>
+				<li class="active"><a href="class-Hicurl.html">Hicurl</a></li>
+			</ul>
+
+
+
+
+		</div>
+	</div>
+</div>
+
+<div id="splitter"></div>
+
+<div id="right">
+<div id="rightInner">
+	<form id="search">
+		<input type="hidden" name="cx" value="">
+		<input type="hidden" name="ie" value="UTF-8">
+		<input type="text" name="q" class="text" placeholder="Search">
+	</form>
+
+	<div id="navigation">
+		<ul>
+			<li>
+				<a href="index.html" title="Overview"><span>Overview</span></a>
+			</li>
+			<li class="active">
+<span>Class</span>			</li>
+		</ul>
+		<ul>
+		</ul>
+		<ul>
+		</ul>
+	</div>
+
+<div id="content" class="class">
+	<h1>Class Hicurl</h1>
+
+
+	<div class="description">
+	<p>A class that simplifies URL requests. Rather than working with CURL and its settings directly this
+class maks it easy by using simple syntax for the most common settings.
+But more importantly this class also allows for easily saving the history of the requests&amp;responses
+with their contens/headers.</p>
+	</div>
+
+
+
+
+
+
+
+
+
+	<div class="info">
+		
+		
+		
+		
+
+			<b>Located at</b> <a href="source-class-Hicurl.html#2-500" title="Go to source code">hicurl.php</a>
+		<br>
+	</div>
+
+
+
+	<table class="summary methods" id="methods">
+	<caption>Methods summary</caption>
+	<tr data-order="__construct" id="___construct">
+
+		<td class="attributes"><code>
+			 public 
+
+			
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#___construct">#</a>
+		<code><a href="source-class-Hicurl.html#31-36" title="Go to source code">__construct</a>( <span> <var>$settings</var> = []</span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+
+
+
+
+
+		</div>
+		</div></td>
+	</tr>
+	<tr data-order="settings" id="_settings">
+
+		<td class="attributes"><code>
+			 public 
+
+			array
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#_settings">#</a>
+		<code><a href="source-class-Hicurl.html#38-100" title="Go to source code">settings</a>( <span>array|null <var>$settings</var> = <span class="php-keyword1">null</span></span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+				<h4>Parameters</h4>
+				<div class="list"><dl>
+					<dt><var>$settings</var></dt>
+					<dd><p>If this argument is ommited then no settings are changed, and the method only
+returns the current settings.
+Otherwise an array with a combination of the following settings should be passed:</p>
+
+<p>&lt;</p>
+
+<p>ul>
+<li>'maxFruitlessRetries' int Defaults to 40. Max amount of retries before a load-function gives up. For
+    loadSingle this is simply the number of retries for that url. For loadMulti it is the max number of
+    consecutive retries for the same group of requests.</li>
+<li>'fruitlessPassDelay' int Defaults to 10. Number of seconds that the script should sleep for when for
+    singleLoad a request fails, or for multiLoad a whole group fails.</li>
+<li>'maxRequestsPerPass' int    Defaults to 100. Used for loadMulti(). If the number of urls passed to loadMulti()
+    is less than this value then it will be split into groups at the size of this.</li>
+<li>'cookie'    string If this is set to a path to a file then cookies will be saved to that file, and those cookies
+    will also be sent on each request. Ex: dirname(<strong>FILE</strong>).'/cookie.txt</li>
+<li>'retryOnNull' boolean If true then load-calls will retry requests when response-content is null.</li>
+<li>'retryOnIncompleteHTML' boolean if true then load-calls will retry requests when response   doesn't end
+    with a HTML closing tag (That is "&amp;lt/html&amp;gt") with possible following whitespace.</li>
+<li>'xpathValidate' array|array[]|boolean Setting for doing xpath-validation.
+    It expects an xpath-object in the following format:<br>
+    ['expression'=>string,'error'=>string,'compare'=>string]
+    <ul><li>'expression' string simply be an xpath-string</li>
+    <li>'error' string optional description of the error if it fails</li>
+    <li>'compare' string An optional string specifying comparison-condition(s) the fetched value needs to meet.
+    Normally with xpath one could do something like '//*[@id="myNumer"]/span>5' but php's xpath doesn't
+    support such operations, and can only return nodes, not booleans. If any of them fail then the request
+    is considered failed and will be retried if it's allowed.
+    Some example values:
+    <ul><li>'x>5' - The value needs to be higher than 5</li>
+    <li>'x&lt;=8.5' - The value needs to be lower or equal to 8.5</li>
+    <li>'x==99' - The value needs to be 99</li>
+    <li>'x>5&amp;&amp;x&lt;10' - The value needs to be between 5 and 10</li></ul>
+    </li></ul>
+    This will also cause a DOMXPath-object of the name "domXpath" to be returned by the load-call,
+    so that the same page doesn't have to be parsed twice if some xpath-work has to be done after
+    retrieval&amp;validation of the page. The value of true may also be passed which will make the xpath-object
+    appear in the returned array, but no xpaths will be evaluated.
+    If no compare-value is passed the xpath-validation will succeed as long as it matches as least 1 node.
+    Also, rather than passing one of these xpath-objects, an array of them may be passed.
+<li>'postHeaders' array An array of headers that will be sent on POST-requests.</li>
+<li>'getHeaders' array An array of headers that will be sent on GET-requests</li>
+<li>'history' string
+    Enables saving contents/headers of request&amp;responses in a file for later viewing. The value should be a
+    path to a history-file. If it doesn't yet exist it will be created, else it will be appended to.
+    For on the structure of history-files writeHistory()
+    </li></ul></p></dd>
+				</dl></div>
+
+				<h4>Returns</h4>
+				<div class="list">
+					array<br>The resulted settings
+				</div>
+
+
+				<h4>Var</h4>
+				<div class="list">
+						<p>mixed[] This method is used for changing settings after having constructed an instance. The settings
+passed to this method will be merged with the current settings. To remove a setting, set it to null. Besides
+calling this method the settings can also temporarily be changed during one load-call by passing the settings
+there as an argument, same merge-rules apply.</p><br>
+				</div>
+
+
+		</div>
+		</div></td>
+	</tr>
+	<tr data-order="loadSingle" id="_loadSingle">
+
+		<td class="attributes"><code>
+			 public 
+
+			
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#_loadSingle">#</a>
+		<code><a href="source-class-Hicurl.html#194-207" title="Go to source code">loadSingle</a>( <span> <var>$url</var></span>, <span> <var>$formdata</var> = <span class="php-keyword1">null</span></span>, <span> <var>$settings</var> = []</span>, <span> <var>$history</var> = []</span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+
+
+
+
+
+		</div>
+		</div></td>
+	</tr>
+	<tr data-order="loadSingleStatic" id="_loadSingleStatic">
+
+		<td class="attributes"><code>
+			 public static
+
+			
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#_loadSingleStatic">#</a>
+		<code><a href="source-class-Hicurl.html#236-239" title="Go to source code">loadSingleStatic</a>( <span> <var>$url</var></span>, <span> <var>$formdata</var> = <span class="php-keyword1">null</span></span>, <span> <var>$settings</var> = []</span>, <span> <var>$history</var> = []</span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+
+
+
+
+
+		</div>
+		</div></td>
+	</tr>
+	<tr data-order="compileHistory" id="_compileHistory">
+
+		<td class="attributes"><code>
+			 public 
+
+			
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#_compileHistory">#</a>
+		<code><a href="source-class-Hicurl.html#371-378" title="Go to source code">compileHistory</a>( <span> <var>$historyOutput</var> = <span class="php-keyword1">null</span></span>, <span> <var>$customData</var> = <span class="php-keyword1">null</span></span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+
+
+
+
+
+		</div>
+		</div></td>
+	</tr>
+	<tr data-order="compileHistoryStatic" id="_compileHistoryStatic">
+
+		<td class="attributes"><code>
+			 public static
+
+			
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#_compileHistoryStatic">#</a>
+		<code><a href="source-class-Hicurl.html#391-411" title="Go to source code">compileHistoryStatic</a>( <span> <var>$historyInput</var></span>, <span> <var>$historyOutput</var> = <span class="php-keyword1">null</span></span>, <span> <var>$customData</var> = <span class="php-keyword1">null</span></span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+
+
+
+
+
+		</div>
+		</div></td>
+	</tr>
+	<tr data-order="serveHistory" id="_serveHistory">
+
+		<td class="attributes"><code>
+			 public static
+
+			
+			
+			</code>
+		</td>
+
+		<td class="name"><div>
+		<a class="anchor" href="#_serveHistory">#</a>
+		<code><a href="source-class-Hicurl.html#477-499" title="Go to source code">serveHistory</a>( <span>string <var>$historyPath</var></span> )</code>
+
+		<div class="description short">
+			
+		</div>
+
+		<div class="description detailed hidden">
+			
+
+
+				<h4>Parameters</h4>
+				<div class="list"><dl>
+					<dt><var>$historyPath</var></dt>
+					<dd></dd>
+				</dl></div>
+
+
+
+
+
+		</div>
+		</div></td>
+	</tr>
+	</table>
+
+
+
+
+
+
+
+
+
+
+
+
+	<table class="summary properties" id="properties">
+	<caption>Properties summary</caption>
+	<tr data-order="defaultSettings" id="$defaultSettings">
+		<td class="attributes"><code>
+			public static 
+			array
+		</code></td>
+
+		<td class="name">
+				<a href="source-class-Hicurl.html#21-27" title="Go to source code"><var>$defaultSettings</var></a>
+
+			<div class="description short">
+				
+			</div>
+
+			<div class="description detailed hidden">
+				
+
+			</div>
+		</td>
+		<td class="value">
+			<div>
+				<a href="#$defaultSettings" class="anchor">#</a>
+				<code>[
+    <span class="php-quote">'maxFruitlessRetries'</span>=&gt;<span class="php-num">40</span>,
+    <span class="php-quote">'fruitlessPassDelay'</span>=&gt;<span class="php-num">10</span>,
+    <span class="php-quote">'maxRequestsPerPass'</span>=&gt;<span class="php-num">100</span>,
+    <span class="php-quote">'retryOnNull'</span>=&gt;<span class="php-keyword1">true</span>,
+    <span class="php-quote">'retryOnIncompleteHTML'</span>=&gt;<span class="php-keyword1">true</span>
+]</code>
+			</div>
+		</td>
+	</tr>
+	</table>
+
+
+
+
+
+
+</div>
+
+	<div id="footer">
+		 API documentation generated by <a href="http://apigen.org">ApiGen</a>
+	</div>
+</div>
+</div>
+<script src="resources/combined.js"></script>
+<script src="elementlist.js"></script>
+</body>
+</html>
