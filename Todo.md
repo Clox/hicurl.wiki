@@ -1,0 +1,1 @@
+- [ ] v2.0.0-a has extremely high cpu/ram usage. Investigate why this is. Is it related to the encoding/decoding of data.json or all the file-creations? If the latter, could it be solved by using PharData::addFile or ZipArchive::addFile or something similiar?
